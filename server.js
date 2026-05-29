@@ -10,13 +10,7 @@ app.use(cors());
 app.use(express.json());
 
 // ========== DATABASE ==========
-const pool = new Pool({
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || '1234',
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  database: process.env.DB_NAME || 'uzgear',
-});
+
 
 pool.connect((err) => {
   if (err) console.error('❌ DB xatosi:', err.message);
@@ -312,4 +306,27 @@ app.delete('/api/admin/users/:id', auth, adminOnly, async (req, res) => {
     console.error('Delete user error:', err);
     res.status(500).json({ error: err.message });
   }
+});
+
+// GET single product by ID
+app.get('/api/products/:id', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM products WHERE id = $1', [req.params.id]);
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'Mahsulot topilmadi' });
+    }
+    res.json(result.rows[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
+
+const pool = new Pool({
+  user: process.env.DB_USER || 'postgres',
+  password: process.env.DB_PASSWORD || '1234',
+  host: process.env.DB_HOST || 'localhost',
+  port: process.env.DB_PORT || 5432,
+  database: process.env.DB_NAME || 'uzgear',
 });

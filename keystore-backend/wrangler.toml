@@ -1,0 +1,8 @@
+name = "keystore-backend"
+main = "src/index.js"
+compatibility_date = "2025-05-11"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "keystore-db"
+database_id = "d1-xxxx"
