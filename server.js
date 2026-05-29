@@ -327,9 +327,5 @@ app.get('/api/products/:id', async (req, res) => {
 
 
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
-});
 
 
